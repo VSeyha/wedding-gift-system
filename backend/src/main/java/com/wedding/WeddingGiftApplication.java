@@ -1,0 +1,12 @@
+package com.wedding;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class WeddingGiftApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(WeddingGiftApplication.class, args);
+    }
+}

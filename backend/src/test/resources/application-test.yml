@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:wedding_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  flyway:
+    enabled: false
+
+app:
+  timezone: Asia/Phnom_Penh
+  jwt:
+    secret: V2VkZGluZ0dpZnRNYW5hZ2VtZW50U3lzdGVtU2VjcmV0S2V5MjAyNkxvY2FsTmV0d29yaw==
+    expiration-ms: 3600000
+  default-operator:
+    username: admin
+    password: testpassword
+    full-name: Test Operator

@@ -1,0 +1,59 @@
+:root {
+  --wedding-burgundy: #6B1D2F;
+  --wedding-burgundy-dark: #4A1120;
+  --wedding-burgundy-deep: #340B16;
+  --wedding-gold: #C89D3C;
+  --wedding-gold-light: #E8CF87;
+  --wedding-cream: #FAF6F0;
+  --wedding-cream-deep: #F2E8DC;
+  --wedding-ink: #2C181C;
+}
+
+html,
+body {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Khmer', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--wedding-cream);
+  color: var(--wedding-ink);
+  margin: 0;
+  padding: 0;
+}
+
+.v-application {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Khmer', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+.font-serif-wedding {
+  font-family: 'Cormorant Garamond', 'Noto Sans Khmer', Georgia, serif !important;
+}
+
+.font-khmer {
+  font-family: 'Noto Sans Khmer', 'Plus Jakarta Sans', sans-serif !important;
+}
+
+.wedding-card {
+  border: 1px solid rgba(200, 157, 60, 0.25);
+  box-shadow: 0 8px 28px rgba(74, 17, 32, 0.06) !important;
+}
+
+.wedding-gold-border {
+  border: 1px solid rgba(200, 157, 60, 0.45);
+}
+
+/* Smooth transition for latest guest reveal */
+.guest-reveal-enter-active {
+  transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.guest-reveal-leave-active {
+  transition: all 0.28s ease-in;
+}
+
+.guest-reveal-enter-from {
+  opacity: 0;
+  transform: translateY(18px) scale(0.97);
+}
+
+.guest-reveal-leave-to {
+  opacity: 0;
+  transform: translateY(-12px) scale(0.98);
+}
