@@ -181,7 +181,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .admin-header {
-  background: linear-gradient(135deg, #4A1120 0%, #6B1D2F 65%, #591627 100%) !important;
+  background: linear-gradient(135deg, #183B24 0%, #245434 62%, #14321E 100%) !important;
   border-bottom: 2px solid #C89D3C;
 }
 

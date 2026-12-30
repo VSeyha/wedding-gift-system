@@ -30,6 +30,11 @@ body {
   font-family: 'Noto Sans Khmer', 'Plus Jakarta Sans', sans-serif !important;
 }
 
+.font-khmer-moul {
+  font-family: 'Khmer OS Muol Light', 'Khmer OS Muol', 'Moul', 'Noto Sans Khmer', serif !important;
+  font-weight: 400 !important;
+}
+
 .wedding-card {
   border: 1px solid rgba(200, 157, 60, 0.25);
   box-shadow: 0 8px 28px rgba(74, 17, 32, 0.06) !important;

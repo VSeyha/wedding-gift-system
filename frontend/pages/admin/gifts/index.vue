@@ -51,7 +51,7 @@
         <!-- Search & Filter Bar -->
         <v-card class="wedding-card pa-4 mb-5">
           <v-row dense align="center">
-            <v-col cols="12" sm="6" md="3">
+            <v-col cols="12" sm="6" md="4">
               <v-text-field
                 v-model="filters.search"
                 :label="t('gifts.searchName')"
@@ -62,7 +62,7 @@
               />
             </v-col>
 
-            <v-col cols="12" sm="6" md="2">
+            <v-col cols="12" sm="6" md="4">
               <v-text-field
                 v-model="filters.guestFrom"
                 :label="t('gifts.guestLocation')"
@@ -73,7 +73,7 @@
               />
             </v-col>
 
-            <v-col cols="6" sm="4" md="2">
+            <v-col cols="6" sm="6" md="2">
               <v-select
                 v-model="filters.guestType"
                 :label="t('table.guestType')"
@@ -86,20 +86,7 @@
               />
             </v-col>
 
-            <v-col cols="6" sm="4" md="1">
-              <v-select
-                v-model="filters.paymentMethod"
-                :label="t('table.payment')"
-                :items="[
-                  { title: t('gifts.all'), value: null },
-                  { title: t('form.cash'), value: 'CASH' },
-                  { title: t('form.qr'), value: 'QR' },
-                ]"
-                hide-details
-              />
-            </v-col>
-
-            <v-col cols="6" sm="4" md="1">
+            <v-col cols="6" sm="6" md="2">
               <v-select
                 v-model="filters.currency"
                 :label="t('table.currency')"
@@ -112,7 +99,20 @@
               />
             </v-col>
 
-            <v-col cols="6" sm="4" md="1">
+            <v-col cols="12" sm="4" md="2" class="mt-md-1">
+              <v-select
+                v-model="filters.paymentMethod"
+                :label="t('table.payment')"
+                :items="[
+                  { title: t('gifts.all'), value: null },
+                  { title: t('form.cash'), value: 'CASH' },
+                  { title: t('form.qr'), value: 'QR' },
+                ]"
+                hide-details
+              />
+            </v-col>
+
+            <v-col cols="12" sm="4" md="3" class="mt-md-1">
               <v-text-field
                 v-model="filters.dateFrom"
                 :label="t('gifts.dateFrom')"
@@ -121,7 +121,7 @@
               />
             </v-col>
 
-            <v-col cols="6" sm="4" md="2">
+            <v-col cols="12" sm="4" md="3" class="mt-md-1">
               <v-text-field
                 v-model="filters.dateTo"
                 :label="t('gifts.dateTo')"
@@ -129,27 +129,27 @@
                 hide-details
               />
             </v-col>
-          </v-row>
 
-          <div class="d-flex justify-end ga-2 mt-3">
-            <v-btn variant="text" size="small" class="text-none" @click="clearFilters">
-              {{ t('gifts.clearFilters') }}
-            </v-btn>
-            <v-btn
-              color="primary"
-              size="small"
-              prepend-icon="mdi-filter-outline"
-              class="text-none"
-              @click="applyFilters"
-            >
-              {{ t('gifts.applyFilters') }}
-            </v-btn>
-          </div>
+            <v-col cols="12" md="4" class="mt-2 mt-md-1 d-flex justify-end align-center ga-2">
+              <v-btn variant="text" size="default" class="text-none" @click="clearFilters">
+                {{ t('gifts.clearFilters') }}
+              </v-btn>
+              <v-btn
+                color="primary"
+                size="default"
+                prepend-icon="mdi-filter-outline"
+                class="text-none font-weight-semibold"
+                @click="applyFilters"
+              >
+                {{ t('gifts.applyFilters') }}
+              </v-btn>
+            </v-col>
+          </v-row>
         </v-card>
 
         <!-- Gift Records Table -->
         <v-card class="wedding-card overflow-hidden">
-          <div class="d-flex align-center justify-space-between px-5 py-3 bg-surface-variant">
+          <div class="d-flex align-center justify-space-between px-5 py-3" style="background-color: #F6EFE6">
             <span class="text-body-2 font-weight-semibold text-primary">
               {{ t('gifts.totalMatching') }} {{ giftStore.giftsPage.totalElements.toLocaleString() }}
             </span>
@@ -159,8 +159,9 @@
               :label="t('gifts.perPage')"
               density="compact"
               variant="outlined"
+              bg-color="white"
               hide-details
-              style="max-width: 120px"
+              style="max-width: 130px"
               @update:model-value="onPageSizeChange"
             />
           </div>

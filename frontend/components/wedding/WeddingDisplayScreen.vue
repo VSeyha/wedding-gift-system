@@ -3,20 +3,20 @@
     <div class="display-stage d-flex flex-column justify-space-between text-center">
       <!-- Top Wedding Banner with Groom & Bride Names -->
       <header class="pt-2">
-        <h1 class="display-welcome" :class="isKhmer ? 'font-khmer' : 'font-serif-wedding'">
+        <h1 class="display-welcome" :class="isKhmer ? 'font-khmer-moul' : 'font-serif-wedding'">
           {{ t('display.welcomePrimary') }}
         </h1>
-        <div class="display-welcome-sub" :class="isKhmer ? 'font-serif-wedding' : 'font-khmer'">
+        <div class="display-welcome-sub" :class="isKhmer ? 'font-serif-wedding' : 'font-khmer-moul'">
           {{ t('display.welcomeSecondary') }}
         </div>
 
         <div class="couple-banner d-inline-flex flex-column align-center mt-3">
-          <div class="couple-primary d-inline-flex align-center justify-center flex-wrap ga-3" :class="isKhmer ? 'font-khmer' : 'font-serif-wedding'">
+          <div class="couple-primary d-inline-flex align-center justify-center flex-wrap ga-3" :class="isKhmer ? 'font-khmer-moul' : 'font-serif-wedding'">
             <span>{{ t('display.groomNamePrimary') }}</span>
             <v-icon icon="mdi-heart" size="24" color="#FFE89E" />
             <span>{{ t('display.brideNamePrimary') }}</span>
           </div>
-          <div class="couple-secondary" :class="isKhmer ? 'font-serif-wedding' : 'font-khmer'">
+          <div class="couple-secondary" :class="isKhmer ? 'font-serif-wedding' : 'font-khmer-moul'">
             {{ t('display.groomNameSecondary') }} &amp; {{ t('display.brideNameSecondary') }}
           </div>
         </div>
@@ -65,10 +65,10 @@
             <div class="welcome-monogram mx-auto mb-5 d-flex align-center justify-center">
               <v-icon icon="mdi-heart-multiple-outline" size="60" color="#FFE89E" />
             </div>
-            <div class="welcome-title" :class="isKhmer ? 'font-khmer' : 'font-serif-wedding'">
+            <div class="welcome-title" :class="isKhmer ? 'font-khmer-moul' : 'font-serif-wedding'">
               {{ t('display.waitingPrimary') }}
             </div>
-            <div class="welcome-subtitle mt-3" :class="isKhmer ? 'font-serif-wedding' : 'font-khmer'">
+            <div class="welcome-subtitle mt-3" :class="isKhmer ? 'font-serif-wedding' : 'font-khmer-moul'">
               {{ t('display.waitingSecondary') }}
             </div>
           </div>
@@ -78,7 +78,7 @@
       <!-- Bottom Khmer Blessing -->
       <footer class="pb-2">
         <div class="white-hairline mx-auto mb-3" />
-        <p class="display-blessing font-khmer mb-0">
+        <p class="display-blessing font-khmer-moul mb-0">
           {{ t('display.blessing') }}
         </p>
       </footer>
@@ -128,8 +128,8 @@ const transitionKey = computed(() =>
 .display-root {
   min-height: 100vh;
   width: 100vw;
-  background-color: #0B6A88;
-  background-image: url('/images/display-bg.jpg');
+  background-color: #043312;
+  background-image: url('/images/display-bg-kbach-khmer.svg');
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
@@ -141,14 +141,14 @@ const transitionKey = computed(() =>
 .display-stage {
   width: 100%;
   min-height: 100vh;
-  padding: clamp(68px, 10vh, 110px) clamp(84px, 12vw, 170px) clamp(62px, 9vh, 100px);
+  padding: clamp(74px, 10.5vh, 118px) clamp(96px, 12vw, 180px) clamp(74px, 10.5vh, 118px);
 }
 
 .display-welcome {
-  font-size: clamp(1.35rem, 2.3vw, 2.25rem);
+  font-size: clamp(1.3rem, 2.2vw, 2.15rem);
   font-weight: 700;
   color: #FFFFFF;
-  line-height: 1.3;
+  line-height: 1.55;
   text-shadow: 0 3px 16px rgba(4, 42, 58, 0.45);
 }
 
@@ -163,17 +163,17 @@ const transitionKey = computed(() =>
 .couple-banner {
   padding: clamp(8px, 1.1vh, 14px) clamp(24px, 3.5vw, 48px);
   border-radius: 999px;
-  background: rgba(5, 53, 72, 0.42);
+  background: rgba(3, 42, 16, 0.56);
   backdrop-filter: blur(6px);
-  border: 1.5px solid rgba(255, 232, 158, 0.72);
-  box-shadow: 0 10px 26px rgba(3, 35, 48, 0.24);
+  border: 1.5px solid rgba(255, 232, 158, 0.78);
+  box-shadow: 0 10px 26px rgba(2, 26, 10, 0.35);
 }
 
 .couple-primary {
-  font-size: clamp(1.35rem, 2.4vw, 2.35rem);
+  font-size: clamp(1.3rem, 2.3vw, 2.25rem);
   font-weight: 800;
   color: #FFE89E;
-  line-height: 1.25;
+  line-height: 1.55;
   text-shadow: 0 2px 12px rgba(3, 35, 48, 0.45);
 }
 
@@ -187,11 +187,12 @@ const transitionKey = computed(() =>
 }
 
 .guest-name {
-  font-size: clamp(2.5rem, 5.6vw, 5.4rem);
-  font-weight: 800;
+  font-family: 'Plus Jakarta Sans', 'Khmer OS Muol Light', 'Khmer OS Muol', 'Moul', 'Noto Sans Khmer', sans-serif;
+  font-size: clamp(2.4rem, 5.4vw, 5.2rem);
+  font-weight: 700;
   color: #FFFFFF;
-  line-height: 1.18;
-  letter-spacing: -0.4px;
+  line-height: 1.45;
+  letter-spacing: -0.2px;
   word-break: break-word;
   text-shadow: 0 6px 24px rgba(4, 42, 58, 0.45);
 }
@@ -199,10 +200,10 @@ const transitionKey = computed(() =>
 .gift-amount-frame {
   padding: clamp(12px, 1.8vw, 24px) clamp(32px, 5vw, 72px);
   border-radius: 24px;
-  background: rgba(5, 53, 72, 0.62);
+  background: rgba(2, 36, 13, 0.68);
   backdrop-filter: blur(8px);
-  border: 2px solid rgba(255, 232, 158, 0.85);
-  box-shadow: 0 18px 42px rgba(3, 35, 48, 0.35);
+  border: 2px solid rgba(255, 232, 158, 0.88);
+  box-shadow: 0 18px 42px rgba(1, 24, 9, 0.45);
 }
 
 .gift-amount {
@@ -254,17 +255,17 @@ const transitionKey = computed(() =>
   width: 112px;
   height: 112px;
   border-radius: 50%;
-  background: rgba(5, 53, 72, 0.48);
+  background: rgba(3, 42, 16, 0.56);
   backdrop-filter: blur(6px);
-  border: 2px solid rgba(255, 232, 158, 0.8);
-  box-shadow: 0 12px 32px rgba(3, 35, 48, 0.28);
+  border: 2px solid rgba(255, 232, 158, 0.85);
+  box-shadow: 0 12px 32px rgba(2, 26, 10, 0.38);
 }
 
 .welcome-title {
-  font-size: clamp(1.9rem, 3.8vw, 3.5rem);
+  font-size: clamp(1.75rem, 3.5vw, 3.2rem);
   font-weight: 800;
   color: #FFFFFF;
-  line-height: 1.28;
+  line-height: 1.55;
   text-shadow: 0 5px 22px rgba(4, 42, 58, 0.45);
 }
 
@@ -282,9 +283,10 @@ const transitionKey = computed(() =>
 }
 
 .display-blessing {
-  font-size: clamp(1.15rem, 2vw, 1.95rem);
+  font-size: clamp(1.1rem, 1.9vw, 1.85rem);
   font-weight: 600;
   color: #FFFFFF;
+  line-height: 1.6;
   text-shadow: 0 3px 14px rgba(4, 42, 58, 0.45);
 }
 
@@ -297,10 +299,10 @@ const transitionKey = computed(() =>
   gap: 8px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(5, 44, 60, 0.82);
+  background: rgba(3, 36, 14, 0.85);
   color: #FFE89E;
   font-size: 0.78rem;
-  border: 1px solid rgba(255, 232, 158, 0.5);
+  border: 1px solid rgba(255, 232, 158, 0.55);
 }
 
 .pulse-dot {

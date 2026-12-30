@@ -26,6 +26,7 @@ export default defineNuxtConfig({
     '@fontsource/noto-sans-khmer/500.css',
     '@fontsource/noto-sans-khmer/600.css',
     '@fontsource/noto-sans-khmer/700.css',
+    '@fontsource/moul/400.css',
     '@fontsource/cormorant-garamond/600.css',
     '@fontsource/cormorant-garamond/700.css',
     'vuetify/styles',

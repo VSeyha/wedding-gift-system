@@ -72,7 +72,7 @@ const { locale, setLocale } = useI18n()
 
 .lang-switcher-dark .lang-btn.active {
   background: #E8CF87;
-  color: #4A1120;
+  color: #14321E;
 }
 
 .lang-switcher-light .lang-btn {

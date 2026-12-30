@@ -41,25 +41,29 @@
     <div class="preview-inner flex-grow-1 d-flex flex-column align-center justify-center text-center px-6 py-7">
       <!-- Groom & Bride Couple Banner -->
       <div class="preview-couple-pill mb-4">
-        <div class="d-inline-flex align-center justify-center flex-wrap ga-2 text-subtitle-1 font-weight-bold" style="color: #FFE89E">
+        <div
+          class="d-inline-flex align-center justify-center flex-wrap ga-2 text-subtitle-1"
+          :class="isKhmer ? 'font-khmer-moul' : 'font-weight-bold'"
+          style="color: #FFE89E; line-height: 1.55"
+        >
           <span>{{ t('display.groomNamePrimary') }}</span>
           <v-icon icon="mdi-heart" size="16" color="#FFE89E" />
           <span>{{ t('display.brideNamePrimary') }}</span>
         </div>
-        <div class="text-caption text-white" style="opacity: 0.92">
+        <div class="text-caption text-white" :class="{ 'font-khmer-moul': !isKhmer }" style="opacity: 0.92">
           {{ t('display.groomNameSecondary') }} &amp; {{ t('display.brideNameSecondary') }}
         </div>
       </div>
 
       <Transition name="guest-reveal" mode="out-in">
         <div v-if="displayMode === 'LATEST_GUEST' && gift" :key="transitionKey" class="w-100">
-          <div class="text-body-2 mb-2" :class="{ 'font-serif-wedding': !isKhmer }" style="color: rgba(255, 255, 255, 0.92)">
+          <div class="text-body-2 mb-2" :class="isKhmer ? 'font-khmer-moul' : 'font-serif-wedding'" style="color: rgba(255, 255, 255, 0.92); line-height: 1.55">
             {{ t('preview.welcome') }}
           </div>
 
           <div class="white-divider mx-auto mb-3" />
 
-          <div class="text-h4 font-weight-bold text-white mb-3 break-word preview-shadow">
+          <div class="text-h4 font-weight-bold text-white mb-3 break-word preview-shadow preview-guest-name">
             {{ gift.name }}
           </div>
 
@@ -99,10 +103,14 @@
           <div class="preview-welcome-icon mx-auto mb-3 d-flex align-center justify-center">
             <v-icon icon="mdi-heart-multiple-outline" size="40" color="#FFE89E" />
           </div>
-          <div class="text-h5 font-weight-bold text-white mb-2 preview-shadow" :class="{ 'font-serif-wedding': !isKhmer }">
+          <div
+            class="text-h5 text-white mb-2 preview-shadow"
+            :class="isKhmer ? 'font-khmer-moul' : 'font-serif-wedding font-weight-bold'"
+            style="line-height: 1.55"
+          >
             {{ displayMode === 'WELCOME' ? t('display.waitingPrimary') : t('preview.waitingTitle') }}
           </div>
-          <div class="text-body-2" style="color: #FFE89E">
+          <div class="text-body-2" :class="{ 'font-khmer-moul': !isKhmer }" style="color: #FFE89E">
             {{ displayMode === 'WELCOME' ? t('display.waitingSecondary') : t('preview.waitingSubtitle') }}
           </div>
         </div>
@@ -110,7 +118,7 @@
     </div>
 
     <div class="text-center mt-4 pt-3" style="border-top: 1px solid rgba(255, 255, 255, 0.28)">
-      <span class="text-caption font-khmer text-white">
+      <span class="text-caption font-khmer-moul text-white" style="line-height: 1.6">
         {{ t('preview.blessing') }}
       </span>
     </div>
@@ -153,39 +161,39 @@ const transitionKey = computed(() =>
 
 <style scoped>
 .preview-card {
-  background: linear-gradient(155deg, #095872 0%, #0D7A9C 55%, #074960 100%) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 12px 32px rgba(7, 54, 72, 0.25) !important;
+  background: linear-gradient(155deg, #064219 0%, #095922 55%, #042E11 100%) !important;
+  border: 1.5px solid rgba(255, 232, 158, 0.45);
+  box-shadow: 0 12px 32px rgba(3, 36, 14, 0.3) !important;
 }
 
 .preview-inner {
   border-radius: 16px;
-  background-color: #0B6A88;
-  background-image: url('/images/display-bg.jpg');
+  background-color: #053D17;
+  background-image: url('/images/display-bg-kbach-khmer.svg');
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 232, 158, 0.5);
 }
 
 .preview-couple-pill {
   padding: 6px 20px;
   border-radius: 999px;
-  background: rgba(5, 53, 72, 0.46);
+  background: rgba(3, 42, 16, 0.58);
   backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 232, 158, 0.72);
+  border: 1px solid rgba(255, 232, 158, 0.78);
 }
 
 .white-divider {
   width: 72px;
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 232, 158, 0.9), transparent);
 }
 
 .amount-pill {
-  background: rgba(5, 53, 72, 0.62);
+  background: rgba(2, 36, 13, 0.68);
   backdrop-filter: blur(6px);
-  border: 1.5px solid rgba(255, 232, 158, 0.85);
+  border: 1.5px solid rgba(255, 232, 158, 0.88);
   border-radius: 14px;
 }
 
@@ -193,16 +201,21 @@ const transitionKey = computed(() =>
   width: 70px;
   height: 70px;
   border-radius: 50%;
-  background: rgba(5, 53, 72, 0.48);
-  border: 1.5px solid rgba(255, 232, 158, 0.8);
+  background: rgba(3, 42, 16, 0.56);
+  border: 1.5px solid rgba(255, 232, 158, 0.82);
 }
 
 .preview-shadow {
-  text-shadow: 0 3px 12px rgba(4, 42, 58, 0.45);
+  text-shadow: 0 3px 12px rgba(2, 26, 10, 0.55);
+}
+
+.preview-guest-name {
+  font-family: 'Plus Jakarta Sans', 'Khmer OS Muol Light', 'Khmer OS Muol', 'Moul', 'Noto Sans Khmer', sans-serif;
+  line-height: 1.45;
 }
 
 .text-teal-dark {
-  color: #073B4E !important;
+  color: #053614 !important;
 }
 
 .break-word {
