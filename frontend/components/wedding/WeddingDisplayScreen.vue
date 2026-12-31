@@ -37,7 +37,7 @@
             </div>
 
             <div class="guest-location d-flex align-center justify-center ga-2 mb-4">
-              <v-icon icon="mdi-map-marker" size="30" color="#FFE89E" />
+              <v-icon icon="mdi-map-marker" size="30" color="#8A6112" />
               <span>{{ gift.guestFrom }}</span>
             </div>
 
@@ -128,8 +128,8 @@ const transitionKey = computed(() =>
 .display-root {
   min-height: 100vh;
   width: 100vw;
-  background-color: #043312;
-  background-image: url('/images/display-bg-kbach-khmer.svg');
+  background-color: #F2F3D7;
+  background-image: url('/images/bg-background.jpg');
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
@@ -141,32 +141,31 @@ const transitionKey = computed(() =>
 .display-stage {
   width: 100%;
   min-height: 100vh;
-  padding: clamp(74px, 10.5vh, 118px) clamp(96px, 12vw, 180px) clamp(74px, 10.5vh, 118px);
+  padding: clamp(58px, 8vh, 96px) clamp(88px, 11vw, 172px) clamp(58px, 8vh, 96px);
 }
 
 .display-welcome {
   font-size: clamp(1.3rem, 2.2vw, 2.15rem);
   font-weight: 700;
-  color: #FFFFFF;
+  color: #233D15;
   line-height: 1.55;
-  text-shadow: 0 3px 16px rgba(4, 42, 58, 0.45);
+  text-shadow: 0 2px 10px rgba(242, 243, 215, 0.95);
 }
 
 .display-welcome-sub {
   font-size: clamp(0.95rem, 1.35vw, 1.35rem);
-  color: rgba(255, 255, 255, 0.9);
+  color: #4A692C;
   margin-top: 2px;
   font-weight: 600;
-  text-shadow: 0 2px 10px rgba(4, 42, 58, 0.4);
+  text-shadow: 0 1px 8px rgba(242, 243, 215, 0.95);
 }
 
 .couple-banner {
   padding: clamp(8px, 1.1vh, 14px) clamp(24px, 3.5vw, 48px);
   border-radius: 999px;
-  background: rgba(3, 42, 16, 0.56);
-  backdrop-filter: blur(6px);
-  border: 1.5px solid rgba(255, 232, 158, 0.78);
-  box-shadow: 0 10px 26px rgba(2, 26, 10, 0.35);
+  background: linear-gradient(135deg, rgba(37, 62, 23, 0.94) 0%, rgba(59, 94, 40, 0.94) 100%);
+  border: 1.5px solid #C89D3C;
+  box-shadow: 0 10px 26px rgba(37, 62, 23, 0.24);
 }
 
 .couple-primary {
@@ -174,7 +173,7 @@ const transitionKey = computed(() =>
   font-weight: 800;
   color: #FFE89E;
   line-height: 1.55;
-  text-shadow: 0 2px 12px rgba(3, 35, 48, 0.45);
+  text-shadow: 0 2px 10px rgba(18, 34, 10, 0.45);
 }
 
 .couple-secondary {
@@ -190,20 +189,19 @@ const transitionKey = computed(() =>
   font-family: 'Plus Jakarta Sans', 'Khmer OS Muol Light', 'Khmer OS Muol', 'Moul', 'Noto Sans Khmer', sans-serif;
   font-size: clamp(2.4rem, 5.4vw, 5.2rem);
   font-weight: 700;
-  color: #FFFFFF;
+  color: #1C3410;
   line-height: 1.45;
   letter-spacing: -0.2px;
   word-break: break-word;
-  text-shadow: 0 6px 24px rgba(4, 42, 58, 0.45);
+  text-shadow: 0 3px 16px rgba(242, 243, 215, 0.96);
 }
 
 .gift-amount-frame {
   padding: clamp(12px, 1.8vw, 24px) clamp(32px, 5vw, 72px);
   border-radius: 24px;
-  background: rgba(2, 36, 13, 0.68);
-  backdrop-filter: blur(8px);
-  border: 2px solid rgba(255, 232, 158, 0.88);
-  box-shadow: 0 18px 42px rgba(1, 24, 9, 0.45);
+  background: linear-gradient(135deg, #253E17 0%, #3B5E28 100%);
+  border: 2px solid #C89D3C;
+  box-shadow: 0 18px 40px rgba(37, 62, 23, 0.28);
 }
 
 .gift-amount {
@@ -212,14 +210,14 @@ const transitionKey = computed(() =>
   color: #FFE89E;
   letter-spacing: 0.5px;
   line-height: 1.1;
-  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 3px 12px rgba(14, 28, 8, 0.35);
 }
 
 .guest-location {
   font-size: clamp(1.3rem, 2.3vw, 2.2rem);
-  font-weight: 600;
-  color: #FFFFFF;
-  text-shadow: 0 3px 14px rgba(4, 42, 58, 0.45);
+  font-weight: 700;
+  color: #2A481A;
+  text-shadow: 0 2px 10px rgba(242, 243, 215, 0.95);
 }
 
 .guest-type-badge {
@@ -231,63 +229,62 @@ const transitionKey = computed(() =>
   font-weight: 700;
   letter-spacing: 0.8px;
   color: #FFFFFF;
-  box-shadow: 0 8px 22px rgba(3, 35, 48, 0.32);
+  box-shadow: 0 8px 20px rgba(37, 62, 23, 0.22);
 }
 
 .badge-groom {
-  background: linear-gradient(135deg, #0D4B66 0%, #073347 100%);
+  background: linear-gradient(135deg, #1E4D6B 0%, #13344A 100%);
   border: 1.5px solid rgba(255, 255, 255, 0.72);
 }
 
 .badge-bride {
-  background: linear-gradient(135deg, #A12B54 0%, #781B3C 100%);
+  background: linear-gradient(135deg, #9C3658 0%, #76223F 100%);
   border: 1.5px solid rgba(255, 255, 255, 0.72);
 }
 
 .guest-timestamp {
   font-size: clamp(0.9rem, 1.1vw, 1.1rem);
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 500;
-  text-shadow: 0 2px 8px rgba(4, 42, 58, 0.4);
+  color: #4D643D;
+  font-weight: 600;
+  text-shadow: 0 1px 6px rgba(242, 243, 215, 0.95);
 }
 
 .welcome-monogram {
   width: 112px;
   height: 112px;
   border-radius: 50%;
-  background: rgba(3, 42, 16, 0.56);
-  backdrop-filter: blur(6px);
-  border: 2px solid rgba(255, 232, 158, 0.85);
-  box-shadow: 0 12px 32px rgba(2, 26, 10, 0.38);
+  background: linear-gradient(135deg, #253E17 0%, #3B5E28 100%);
+  border: 2.5px solid #C89D3C;
+  box-shadow: 0 12px 30px rgba(37, 62, 23, 0.28);
 }
 
 .welcome-title {
   font-size: clamp(1.75rem, 3.5vw, 3.2rem);
   font-weight: 800;
-  color: #FFFFFF;
+  color: #1F3913;
   line-height: 1.55;
-  text-shadow: 0 5px 22px rgba(4, 42, 58, 0.45);
+  text-shadow: 0 2px 14px rgba(242, 243, 215, 0.96);
 }
 
 .welcome-subtitle {
   font-size: clamp(1.2rem, 2vw, 1.95rem);
-  color: #FFE89E;
-  font-weight: 600;
-  text-shadow: 0 3px 14px rgba(4, 42, 58, 0.45);
+  color: #7D5B14;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(242, 243, 215, 0.95);
 }
 
 .white-hairline {
   width: clamp(150px, 28vw, 380px);
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #8A9A5B, #C89D3C, #8A9A5B, transparent);
 }
 
 .display-blessing {
   font-size: clamp(1.1rem, 1.9vw, 1.85rem);
   font-weight: 600;
-  color: #FFFFFF;
+  color: #233D15;
   line-height: 1.6;
-  text-shadow: 0 3px 14px rgba(4, 42, 58, 0.45);
+  text-shadow: 0 2px 10px rgba(242, 243, 215, 0.95);
 }
 
 .reconnecting-dot {
@@ -299,10 +296,10 @@ const transitionKey = computed(() =>
   gap: 8px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(3, 36, 14, 0.85);
+  background: rgba(37, 62, 23, 0.92);
   color: #FFE89E;
   font-size: 0.78rem;
-  border: 1px solid rgba(255, 232, 158, 0.55);
+  border: 1px solid rgba(200, 157, 60, 0.7);
 }
 
 .pulse-dot {

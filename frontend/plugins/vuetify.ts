@@ -12,12 +12,13 @@ export default defineNuxtPlugin((nuxtApp) => {
         weddingTheme: {
           dark: false,
           colors: {
-            primary: '#6B1D2F',
+            primary: '#3B5E28',
             secondary: '#C89D3C',
-            accent: '#8E2940',
-            background: '#FAF6F0',
+            accent: '#557A35',
+            background: '#F7F8F0',
             surface: '#FFFFFF',
-            'surface-variant': '#F4ECE2',
+            'surface-variant': '#253E17',
+            'on-surface-variant': '#FFFFFF',
             info: '#2B5F82',
             success: '#2E6F40',
             warning: '#C57B1C',

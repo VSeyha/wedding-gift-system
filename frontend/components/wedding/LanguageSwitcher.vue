@@ -50,8 +50,8 @@ const { locale, setLocale } = useI18n()
 }
 
 .lang-switcher-light {
-  background: #F4ECE2;
-  border: 1px solid rgba(200, 157, 60, 0.45);
+  background: #EEF1E3;
+  border: 1px solid rgba(59, 94, 40, 0.3);
 }
 
 .lang-btn {
@@ -72,15 +72,15 @@ const { locale, setLocale } = useI18n()
 
 .lang-switcher-dark .lang-btn.active {
   background: #E8CF87;
-  color: #14321E;
+  color: #1E3312;
 }
 
 .lang-switcher-light .lang-btn {
-  color: #6B1D2F;
+  color: #3B5E28;
 }
 
 .lang-switcher-light .lang-btn.active {
-  background: #6B1D2F;
+  background: #3B5E28;
   color: #FFFFFF;
 }
 </style>

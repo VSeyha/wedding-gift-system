@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wedding.config.WebSocketConfig;
 import com.wedding.gift.dto.response.WeddingGiftWebSocketMessage;
 import com.wedding.gift.repository.WeddingGiftRepository;
+import com.wedding.gift.service.DisplayStateService;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -88,11 +89,15 @@ class WeddingGiftIntegrationTest {
     @Autowired
     private RecordingSimpMessagingTemplate messagingTemplate;
 
+    @Autowired
+    private DisplayStateService displayStateService;
+
     private String authToken;
 
     @BeforeEach
     void setUp() throws Exception {
         giftRepository.deleteAll();
+        displayStateService.reset();
         messagingTemplate.clear();
 
         MvcResult loginResult = mockMvc.perform(post("/api/auth/login")
@@ -437,6 +442,57 @@ class WeddingGiftIntegrationTest {
             assertThat(summary.getRow(6).getCell(1).getNumericCellValue()).isEqualTo(150.50);
             assertThat(summary.getRow(9).getCell(1).getNumericCellValue()).isEqualTo(400000.0);
         }
+    }
+
+    @Test
+    @DisplayName("Operator can push any specific gift record to the second monitor and refresh keeps it until a new gift arrives")
+    void selectSpecificGiftForSecondMonitor() throws Exception {
+        long firstId = createGift("First Guest", "USD", 50.00, "Prey Veng", "GROOM", "CASH");
+        long secondId = createGift("Second Guest", "KHR", 200000, "Svay Rieng", "BRIDE", "QR");
+        messagingTemplate.clear();
+
+        // Unauthenticated request is rejected
+        mockMvc.perform(post("/api/wedding-gifts/" + firstId + "/display"))
+                .andExpect(status().isUnauthorized());
+
+        // Operator pushes the older first gift onto the second monitor
+        mockMvc.perform(post("/api/wedding-gifts/" + firstId + "/display")
+                        .header("Authorization", authToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(firstId))
+                .andExpect(jsonPath("$.name").value("First Guest"));
+
+        // Verify WebSocket broadcast event
+        assertThat(messagingTemplate.getSentMessages()).hasSize(1);
+        SentMessage sent = messagingTemplate.getSentMessages().get(0);
+        assertThat(sent.destination()).isEqualTo(WebSocketConfig.LATEST_GIFT_TOPIC);
+        WeddingGiftWebSocketMessage wsMsg = (WeddingGiftWebSocketMessage) sent.payload();
+        assertThat(wsMsg.event()).isEqualTo(WeddingGiftWebSocketMessage.EVENT_DISPLAY_SELECTED);
+        assertThat(wsMsg.data().id()).isEqualTo(firstId);
+
+        // Refreshing /latest returns the pinned first gift
+        mockMvc.perform(get("/api/wedding-gifts/latest"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(firstId))
+                .andExpect(jsonPath("$.name").value("First Guest"));
+
+        // Registering a new gift unpins and shows the newly created gift
+        long thirdId = createGift("Third Guest", "USD", 100.00, "Phnom Penh", "BRIDE", "CASH");
+        mockMvc.perform(get("/api/wedding-gifts/latest"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(thirdId))
+                .andExpect(jsonPath("$.name").value("Third Guest"));
+
+        // Soft-deleting a pinned gift falls back to latest valid gift
+        mockMvc.perform(post("/api/wedding-gifts/" + secondId + "/display")
+                        .header("Authorization", authToken))
+                .andExpect(status().isOk());
+        mockMvc.perform(delete("/api/wedding-gifts/" + secondId)
+                        .header("Authorization", authToken))
+                .andExpect(status().isNoContent());
+        mockMvc.perform(get("/api/wedding-gifts/latest"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(thirdId));
     }
 
     private long createGift(String name, String currency, double amount, String guestFrom, String guestType) throws Exception {

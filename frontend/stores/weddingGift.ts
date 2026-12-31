@@ -71,9 +71,13 @@ export const useWeddingGiftStore = defineStore('weddingGift', () => {
     if (
       message.event === 'WEDDING_GIFT_CREATED' ||
       message.event === 'WEDDING_GIFT_UPDATED' ||
-      message.event === 'WEDDING_GIFT_DELETED'
+      message.event === 'WEDDING_GIFT_DELETED' ||
+      message.event === 'WEDDING_GIFT_DISPLAY_SELECTED'
     ) {
-      if (message.event === 'WEDDING_GIFT_CREATED') {
+      if (
+        message.event === 'WEDDING_GIFT_CREATED' ||
+        message.event === 'WEDDING_GIFT_DISPLAY_SELECTED'
+      ) {
         displayMode.value = 'LATEST_GUEST'
       }
       setLatestGift(message.data ?? null)

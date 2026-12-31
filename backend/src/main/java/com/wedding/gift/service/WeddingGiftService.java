@@ -40,15 +40,18 @@ public class WeddingGiftService {
 
     private final WeddingGiftRepository repository;
     private final ApplicationEventPublisher eventPublisher;
+    private final DisplayStateService displayStateService;
     private final ZoneId appZoneId;
 
     public WeddingGiftService(
             WeddingGiftRepository repository,
             ApplicationEventPublisher eventPublisher,
+            DisplayStateService displayStateService,
             @Value("${app.timezone:Asia/Phnom_Penh}") String timezone
     ) {
         this.repository = repository;
         this.eventPublisher = eventPublisher;
+        this.displayStateService = displayStateService;
         this.appZoneId = ZoneId.of(timezone);
     }
 
@@ -152,6 +155,19 @@ public class WeddingGiftService {
     }
 
     @Transactional(readOnly = true)
+    public LatestWeddingGiftResponse getLatestViewById(Long id) {
+        WeddingGiftEntry entry = repository.findByIdAndDeletedAtIsNull(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Wedding gift not found with id: " + id));
+        return LatestWeddingGiftResponse.from(entry, appZoneId);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<LatestWeddingGiftResponse> findLatestViewById(Long id) {
+        return repository.findByIdAndDeletedAtIsNull(id)
+                .map(entry -> LatestWeddingGiftResponse.from(entry, appZoneId));
+    }
+
+    @Transactional(readOnly = true)
     public Optional<LatestWeddingGiftResponse> getLatestGift() {
         return repository.findFirstByDeletedAtIsNullOrderByCreatedAtDescIdDesc()
                 .map(entry -> LatestWeddingGiftResponse.from(entry, appZoneId));
@@ -183,13 +199,20 @@ public class WeddingGiftService {
 
         WeddingGiftEntry saved = repository.saveAndFlush(entry);
 
-        // If the updated record is the latest active gift, broadcast the updated latest gift
-        repository.findFirstByDeletedAtIsNullOrderByCreatedAtDescIdDesc()
-                .filter(latest -> latest.getId().equals(saved.getId()))
-                .ifPresent(latest -> eventPublisher.publishEvent(new WeddingGiftChangedEvent(
-                        WeddingGiftWebSocketMessage.EVENT_UPDATED,
-                        LatestWeddingGiftResponse.from(latest, appZoneId)
-                )));
+        // Broadcast update if this record is currently pinned on display OR is the latest active gift
+        Long pinnedId = displayStateService.getPinnedGiftId();
+        boolean isDisplayed = pinnedId != null
+                ? pinnedId.equals(saved.getId())
+                : repository.findFirstByDeletedAtIsNullOrderByCreatedAtDescIdDesc()
+                        .map(latest -> latest.getId().equals(saved.getId()))
+                        .orElse(false);
+
+        if (isDisplayed) {
+            eventPublisher.publishEvent(new WeddingGiftChangedEvent(
+                    WeddingGiftWebSocketMessage.EVENT_UPDATED,
+                    LatestWeddingGiftResponse.from(saved, appZoneId)
+            ));
+        }
 
         return WeddingGiftResponse.from(saved, appZoneId);
     }
@@ -199,7 +222,9 @@ public class WeddingGiftService {
         WeddingGiftEntry entry = repository.findByIdAndDeletedAtIsNull(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Wedding gift not found with id: " + id));
 
-        boolean wasLatest = repository.findFirstByDeletedAtIsNullOrderByCreatedAtDescIdDesc()
+        Long pinnedId = displayStateService.getPinnedGiftId();
+        boolean wasPinned = pinnedId != null && pinnedId.equals(entry.getId());
+        boolean wasLatest = pinnedId == null && repository.findFirstByDeletedAtIsNullOrderByCreatedAtDescIdDesc()
                 .map(latest -> latest.getId().equals(entry.getId()))
                 .orElse(false);
 
@@ -207,7 +232,11 @@ public class WeddingGiftService {
         entry.setUpdatedBy(operatorId);
         repository.saveAndFlush(entry);
 
-        if (wasLatest) {
+        if (wasPinned) {
+            displayStateService.clearPinnedGift();
+        }
+
+        if (wasPinned || wasLatest) {
             LatestWeddingGiftResponse nextLatest = repository.findFirstByDeletedAtIsNullOrderByCreatedAtDescIdDesc()
                     .map(next -> LatestWeddingGiftResponse.from(next, appZoneId))
                     .orElse(null);

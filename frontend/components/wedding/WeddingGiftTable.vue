@@ -10,7 +10,7 @@
         <th class="text-center">{{ t('table.currency') }}</th>
         <th class="text-right">{{ t('table.amount') }}</th>
         <th>{{ t('table.createdAt') }}</th>
-        <th v-if="showActions" class="text-center" style="width: 150px">{{ t('table.actions') }}</th>
+        <th v-if="showActions" class="text-center" style="width: 192px">{{ t('table.actions') }}</th>
       </tr>
     </thead>
     <tbody>
@@ -78,6 +78,22 @@
         </td>
         <td v-if="showActions" class="text-center">
           <div class="d-inline-flex align-center ga-1">
+            <v-tooltip :text="t('table.displayTooltip')" location="top">
+              <template #activator="{ props: tip }">
+                <v-btn
+                  v-bind="tip"
+                  icon="mdi-monitor-eye"
+                  size="small"
+                  :variant="activeDisplayGiftId === item.id ? 'tonal' : 'text'"
+                  color="success"
+                  :loading="displayingId === item.id"
+                  :disabled="displayingId !== null && displayingId !== item.id"
+                  :aria-label="t('table.displayTooltip')"
+                  @click="$emit('display', item)"
+                />
+              </template>
+            </v-tooltip>
+
             <v-tooltip :text="t('table.viewTooltip')" location="top">
               <template #activator="{ props: tip }">
                 <v-btn
@@ -132,15 +148,20 @@ withDefaults(
     loading?: boolean
     startIndex?: number
     showActions?: boolean
+    displayingId?: number | null
+    activeDisplayGiftId?: number | null
   }>(),
   {
     loading: false,
     startIndex: 0,
     showActions: true,
+    displayingId: null,
+    activeDisplayGiftId: null,
   }
 )
 
 defineEmits<{
+  display: [gift: WeddingGift]
   edit: [gift: WeddingGift]
   delete: [gift: WeddingGift]
 }>()
@@ -150,8 +171,8 @@ const { t } = useI18n()
 
 <style scoped>
 .wedding-table thead th {
-  background-color: #F6EFE6 !important;
-  color: #4A1120 !important;
+  background-color: #EEF2E4 !important;
+  color: #253E17 !important;
   font-weight: 700 !important;
   font-size: 0.78rem !important;
   letter-spacing: 0.3px;

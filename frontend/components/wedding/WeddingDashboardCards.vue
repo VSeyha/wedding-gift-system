@@ -4,7 +4,7 @@
       <v-card class="wedding-card pa-4 h-100">
         <div class="d-flex align-center justify-space-between mb-2">
           <span class="text-caption font-weight-semibold text-medium-emphasis">{{ t('dashboard.totalGifts') }}</span>
-          <v-avatar size="32" color="#F4ECE2">
+          <v-avatar size="32" color="#EEF2E4">
             <v-icon icon="mdi-gift-outline" size="18" color="primary" />
           </v-avatar>
         </div>
@@ -77,7 +77,7 @@
       <v-card class="wedding-card pa-4 h-100">
         <div class="d-flex align-center justify-space-between mb-2">
           <span class="text-caption font-weight-semibold text-medium-emphasis">{{ t('dashboard.todayGifts') }}</span>
-          <v-avatar size="32" color="#F4ECE2">
+          <v-avatar size="32" color="#EEF2E4">
             <v-icon icon="mdi-calendar-today-outline" size="18" color="primary" />
           </v-avatar>
         </div>

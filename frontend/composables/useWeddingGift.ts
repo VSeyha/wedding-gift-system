@@ -109,6 +109,20 @@ export function useWeddingGift() {
     }
   }
 
+  async function showGiftOnDisplay(id: number | string): Promise<LatestWeddingGift> {
+    try {
+      const displayed = await $fetch<LatestWeddingGift>(`${apiBase}/api/wedding-gifts/${id}/display`, {
+        method: 'POST',
+        headers: authStore.getAuthHeaders(),
+      })
+      giftStore.setDisplayModeState('LATEST_GUEST')
+      giftStore.setLatestGift(displayed)
+      return displayed
+    } catch (err) {
+      handleApiError(err)
+    }
+  }
+
   async function createGift(payload: CreateWeddingGiftPayload): Promise<WeddingGift> {
     try {
       const created = await $fetch<WeddingGift>(`${apiBase}/api/wedding-gifts`, {
@@ -249,6 +263,7 @@ export function useWeddingGift() {
     fetchLocationSuggestions,
     fetchDisplayMode,
     updateDisplayMode,
+    showGiftOnDisplay,
     createGift,
     listGifts,
     fetchRecentGifts,

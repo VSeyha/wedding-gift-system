@@ -149,7 +149,7 @@
 
         <!-- Gift Records Table -->
         <v-card class="wedding-card overflow-hidden">
-          <div class="d-flex align-center justify-space-between px-5 py-3" style="background-color: #F6EFE6">
+          <div class="d-flex align-center justify-space-between px-5 py-3" style="background-color: #EEF2E4">
             <span class="text-body-2 font-weight-semibold text-primary">
               {{ t('gifts.totalMatching') }} {{ giftStore.giftsPage.totalElements.toLocaleString() }}
             </span>
@@ -170,6 +170,9 @@
             :items="giftStore.giftsPage.items"
             :loading="loading"
             :start-index="currentPage * pageSize"
+            :displaying-id="displayingGiftId"
+            :active-display-gift-id="activeDisplayGiftId"
+            @display="handleShowOnDisplay"
             @edit="openEdit"
             @delete="openDelete"
           />
@@ -217,16 +220,21 @@ definePageMeta({
 
 const { t } = useI18n()
 const giftStore = useWeddingGiftStore()
-const { listGifts, exportExcel } = useWeddingGift()
+const { listGifts, showGiftOnDisplay, exportExcel } = useWeddingGift()
 
 useWeddingWebSocket()
 
 const loading = ref(false)
 const exporting = ref(false)
+const displayingGiftId = ref<number | null>(null)
 const currentPage = ref(0)
 const uiPage = ref(1)
 const pageSize = ref(20)
 const activePreset = ref<'all' | 'groom' | 'bride' | 'usd' | 'khr' | 'cash' | 'qr'>('all')
+
+const activeDisplayGiftId = computed(() =>
+  giftStore.displayMode === 'LATEST_GUEST' ? (giftStore.latestGift?.id ?? null) : null
+)
 
 const filters = reactive<{
   search: string
@@ -329,6 +337,18 @@ function onPageSizeChange() {
   loadGifts()
 }
 
+async function handleShowOnDisplay(gift: WeddingGift) {
+  displayingGiftId.value = gift.id
+  try {
+    await showGiftOnDisplay(gift.id)
+    notify(t('admin.displayedToast', { name: gift.name }))
+  } catch (err: any) {
+    notify(err?.message || t('admin.displayFailedToast'), 'error')
+  } finally {
+    displayingGiftId.value = null
+  }
+}
+
 function openEdit(gift: WeddingGift) {
   selectedGift.value = gift
   editDialogOpen.value = true
@@ -372,6 +392,6 @@ onMounted(() => {
 <style scoped>
 .admin-layout {
   min-height: 100vh;
-  background-color: #FAF6F0;
+  background-color: #F7F8F0;
 }
 </style>

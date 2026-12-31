@@ -31,6 +31,7 @@ public class WeddingGiftEventListener {
     public void onWeddingGiftChanged(WeddingGiftChangedEvent event) {
         if (WeddingGiftWebSocketMessage.EVENT_CREATED.equals(event.eventType())) {
             displayStateService.setModeQuietly(DisplayMode.LATEST_GUEST);
+            displayStateService.clearPinnedGift();
         }
 
         DisplayMode currentMode = displayStateService.getMode();

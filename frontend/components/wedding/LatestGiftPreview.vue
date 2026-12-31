@@ -57,13 +57,13 @@
 
       <Transition name="guest-reveal" mode="out-in">
         <div v-if="displayMode === 'LATEST_GUEST' && gift" :key="transitionKey" class="w-100">
-          <div class="text-body-2 mb-2" :class="isKhmer ? 'font-khmer-moul' : 'font-serif-wedding'" style="color: rgba(255, 255, 255, 0.92); line-height: 1.55">
+          <div class="text-body-2 mb-2 preview-welcome-label" :class="isKhmer ? 'font-khmer-moul' : 'font-serif-wedding'">
             {{ t('preview.welcome') }}
           </div>
 
-          <div class="white-divider mx-auto mb-3" />
+          <div class="olive-divider mx-auto mb-3" />
 
-          <div class="text-h4 font-weight-bold text-white mb-3 break-word preview-shadow preview-guest-name">
+          <div class="text-h4 font-weight-bold mb-3 break-word preview-guest-name">
             {{ gift.name }}
           </div>
 
@@ -73,8 +73,8 @@
             </span>
           </div>
 
-          <div class="d-flex align-center justify-center ga-2 text-body-1 mb-3 text-white preview-shadow">
-            <v-icon icon="mdi-map-marker" size="18" color="#FFE89E" />
+          <div class="d-flex align-center justify-center ga-2 text-body-1 mb-3 preview-location">
+            <v-icon icon="mdi-map-marker" size="18" color="#8A6112" />
             <span>{{ gift.guestFrom }}</span>
           </div>
 
@@ -82,9 +82,9 @@
             <v-chip
               size="default"
               variant="flat"
-              :color="gift.guestType === 'GROOM' ? '#0D4B66' : '#A12B54'"
+              :color="gift.guestType === 'GROOM' ? '#1E4D6B' : '#9C3658'"
               class="text-white font-weight-bold px-4"
-              style="border: 1px solid rgba(255, 255, 255, 0.7)"
+              style="border: 1px solid rgba(255, 255, 255, 0.65)"
             >
               {{ gift.guestType === 'GROOM' ? t('display.groomBadgePrimary') : t('display.brideBadgePrimary') }}
               <span class="ml-2 font-weight-regular" style="opacity: 0.9">
@@ -93,7 +93,7 @@
             </v-chip>
           </div>
 
-          <div class="text-caption" style="color: rgba(255, 255, 255, 0.88)">
+          <div class="text-caption preview-timestamp">
             <v-icon icon="mdi-clock-outline" size="14" class="mr-1" />
             {{ formatDateTime(gift.createdAt) }}
           </div>
@@ -104,13 +104,13 @@
             <v-icon icon="mdi-heart-multiple-outline" size="40" color="#FFE89E" />
           </div>
           <div
-            class="text-h5 text-white mb-2 preview-shadow"
+            class="text-h5 mb-2 preview-welcome-title"
             :class="isKhmer ? 'font-khmer-moul' : 'font-serif-wedding font-weight-bold'"
             style="line-height: 1.55"
           >
             {{ displayMode === 'WELCOME' ? t('display.waitingPrimary') : t('preview.waitingTitle') }}
           </div>
-          <div class="text-body-2" :class="{ 'font-khmer-moul': !isKhmer }" style="color: #FFE89E">
+          <div class="text-body-2 font-weight-semibold preview-welcome-sub" :class="{ 'font-khmer-moul': !isKhmer }">
             {{ displayMode === 'WELCOME' ? t('display.waitingSecondary') : t('preview.waitingSubtitle') }}
           </div>
         </div>
@@ -161,61 +161,87 @@ const transitionKey = computed(() =>
 
 <style scoped>
 .preview-card {
-  background: linear-gradient(155deg, #064219 0%, #095922 55%, #042E11 100%) !important;
-  border: 1.5px solid rgba(255, 232, 158, 0.45);
-  box-shadow: 0 12px 32px rgba(3, 36, 14, 0.3) !important;
+  background: linear-gradient(155deg, #253E17 0%, #3B5E28 55%, #1E3312 100%) !important;
+  border: 1.5px solid rgba(200, 157, 60, 0.55);
+  box-shadow: 0 12px 32px rgba(24, 43, 14, 0.24) !important;
 }
 
 .preview-inner {
   border-radius: 16px;
-  background-color: #053D17;
-  background-image: url('/images/display-bg-kbach-khmer.svg');
+  background-color: #F2F3D7;
+  background-image: url('/images/bg-background.jpg');
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
-  border: 1px solid rgba(255, 232, 158, 0.5);
+  border: 1.5px solid rgba(200, 157, 60, 0.55);
 }
 
 .preview-couple-pill {
   padding: 6px 20px;
   border-radius: 999px;
-  background: rgba(3, 42, 16, 0.58);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 232, 158, 0.78);
+  background: linear-gradient(135deg, rgba(37, 62, 23, 0.94) 0%, rgba(59, 94, 40, 0.94) 100%);
+  border: 1.5px solid #C89D3C;
+  box-shadow: 0 6px 16px rgba(37, 62, 23, 0.22);
 }
 
-.white-divider {
-  width: 72px;
+.preview-welcome-label {
+  color: #355521;
+  line-height: 1.55;
+  text-shadow: 0 1px 6px rgba(242, 243, 215, 0.95);
+}
+
+.olive-divider {
+  width: 84px;
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255, 232, 158, 0.9), transparent);
+  background: linear-gradient(90deg, transparent, #8A9A5B, #C89D3C, #8A9A5B, transparent);
 }
 
 .amount-pill {
-  background: rgba(2, 36, 13, 0.68);
-  backdrop-filter: blur(6px);
-  border: 1.5px solid rgba(255, 232, 158, 0.88);
+  background: linear-gradient(135deg, #253E17 0%, #3B5E28 100%);
+  border: 1.5px solid #C89D3C;
   border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(37, 62, 23, 0.24);
 }
 
 .preview-welcome-icon {
   width: 70px;
   height: 70px;
   border-radius: 50%;
-  background: rgba(3, 42, 16, 0.56);
-  border: 1.5px solid rgba(255, 232, 158, 0.82);
+  background: linear-gradient(135deg, #253E17 0%, #3B5E28 100%);
+  border: 2px solid #C89D3C;
+  box-shadow: 0 8px 20px rgba(37, 62, 23, 0.22);
 }
 
-.preview-shadow {
-  text-shadow: 0 3px 12px rgba(2, 26, 10, 0.55);
+.preview-welcome-title {
+  color: #1F3913;
+  text-shadow: 0 1px 8px rgba(242, 243, 215, 0.95);
+}
+
+.preview-welcome-sub {
+  color: #7D5B14;
+  text-shadow: 0 1px 6px rgba(242, 243, 215, 0.95);
 }
 
 .preview-guest-name {
   font-family: 'Plus Jakarta Sans', 'Khmer OS Muol Light', 'Khmer OS Muol', 'Moul', 'Noto Sans Khmer', sans-serif;
+  color: #1C3410;
   line-height: 1.45;
+  text-shadow: 0 2px 10px rgba(242, 243, 215, 0.95);
+}
+
+.preview-location {
+  color: #2A481A;
+  font-weight: 600;
+  text-shadow: 0 1px 6px rgba(242, 243, 215, 0.95);
+}
+
+.preview-timestamp {
+  color: #4D643D;
+  font-weight: 500;
 }
 
 .text-teal-dark {
-  color: #053614 !important;
+  color: #1E3312 !important;
 }
 
 .break-word {

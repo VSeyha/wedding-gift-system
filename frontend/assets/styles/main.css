@@ -1,12 +1,15 @@
 :root {
-  --wedding-burgundy: #6B1D2F;
-  --wedding-burgundy-dark: #4A1120;
-  --wedding-burgundy-deep: #340B16;
+  --wedding-primary: #3B5E28;
+  --wedding-primary-dark: #253E17;
+  --wedding-primary-deep: #182B0E;
+  --wedding-burgundy: #3B5E28;
+  --wedding-burgundy-dark: #253E17;
+  --wedding-burgundy-deep: #182B0E;
   --wedding-gold: #C89D3C;
   --wedding-gold-light: #E8CF87;
-  --wedding-cream: #FAF6F0;
-  --wedding-cream-deep: #F2E8DC;
-  --wedding-ink: #2C181C;
+  --wedding-cream: #F7F8F0;
+  --wedding-cream-deep: #ECF0DF;
+  --wedding-ink: #1D2C16;
 }
 
 html,
@@ -36,8 +39,8 @@ body {
 }
 
 .wedding-card {
-  border: 1px solid rgba(200, 157, 60, 0.25);
-  box-shadow: 0 8px 28px rgba(74, 17, 32, 0.06) !important;
+  border: 1px solid rgba(59, 94, 40, 0.16);
+  box-shadow: 0 8px 28px rgba(37, 62, 23, 0.06) !important;
 }
 
 .wedding-gold-border {

@@ -63,20 +63,20 @@ const { t, isKhmer } = useI18n()
 <style scoped>
 .launcher-page {
   min-height: 100vh;
-  background: radial-gradient(circle at top, #F5ECE0 0%, #FAF6F0 60%, #EFE4D6 100%);
+  background: radial-gradient(circle at top, #EFF3E4 0%, #F7F8F0 60%, #E7EDD8 100%);
 }
 
 .launcher-emblem {
   width: 68px;
   height: 68px;
   border-radius: 20px;
-  background: linear-gradient(135deg, #6B1D2F 0%, #4A1120 100%);
+  background: linear-gradient(135deg, #3B5E28 0%, #253E17 100%);
   border: 2px solid #C89D3C;
 }
 
 .couple-chip {
   border-radius: 999px;
-  background: #FAF3E8;
-  border: 1px solid rgba(200, 157, 60, 0.55);
+  background: #F4F7EA;
+  border: 1px solid rgba(59, 94, 40, 0.3);
 }
 </style>

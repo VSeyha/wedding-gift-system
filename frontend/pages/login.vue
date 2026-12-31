@@ -19,7 +19,7 @@
           <span class="text-subtitle-2 font-weight-bold text-primary">{{ t('app.couplePrimary') }}</span>
           <span class="text-caption" style="color: #8A6112">{{ t('app.coupleSecondary') }}</span>
         </div>
-        <p class="text-caption mt-2 mb-0" style="color: #7A5B62">
+        <p class="text-caption mt-2 mb-0" style="color: #5B6B52">
           {{ t('login.subtitle') }}
         </p>
       </div>
@@ -132,21 +132,21 @@ async function handleLogin() {
 .login-root {
   min-height: 100vh;
   background:
-    radial-gradient(circle at top right, rgba(200, 157, 60, 0.16), transparent 45%),
-    linear-gradient(155deg, #4A1120 0%, #6B1D2F 50%, #3A0D18 100%);
+    radial-gradient(circle at top right, rgba(200, 157, 60, 0.18), transparent 45%),
+    linear-gradient(155deg, #1E3312 0%, #3B5E28 52%, #17280E 100%);
 }
 
 .login-emblem {
   width: 60px;
   height: 60px;
   border-radius: 18px;
-  background: linear-gradient(135deg, #6B1D2F 0%, #4A1120 100%);
+  background: linear-gradient(135deg, #3B5E28 0%, #253E17 100%);
   border: 2px solid #C89D3C;
 }
 
 .login-couple-pill {
   border-radius: 999px;
-  background: #FAF3E8;
-  border: 1px solid rgba(200, 157, 60, 0.5);
+  background: #F4F7EA;
+  border: 1px solid rgba(59, 94, 40, 0.3);
 }
 </style>

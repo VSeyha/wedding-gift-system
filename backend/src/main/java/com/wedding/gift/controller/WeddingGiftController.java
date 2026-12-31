@@ -85,6 +85,14 @@ public class WeddingGiftController {
 
     @GetMapping("/latest")
     public ResponseEntity<LatestWeddingGiftResponse> getLatestGift() {
+        Long pinnedId = displayStateService.getPinnedGiftId();
+        if (pinnedId != null) {
+            var pinned = giftService.findLatestViewById(pinnedId);
+            if (pinned.isPresent()) {
+                return ResponseEntity.ok(pinned.get());
+            }
+            displayStateService.clearPinnedGift();
+        }
         return giftService.getLatestGift()
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.noContent().build());
@@ -110,6 +118,12 @@ public class WeddingGiftController {
         LatestWeddingGiftResponse latestGift = giftService.getLatestGift().orElse(null);
         DisplayMode mode = displayStateService.setModeAndBroadcast(request.mode(), latestGift);
         return ResponseEntity.ok(new DisplayModeResponse(mode));
+    }
+
+    @PostMapping("/{id}/display")
+    public ResponseEntity<LatestWeddingGiftResponse> displayGiftOnSecondMonitor(@PathVariable Long id) {
+        LatestWeddingGiftResponse gift = giftService.getLatestViewById(id);
+        return ResponseEntity.ok(displayStateService.displayGiftAndBroadcast(gift));
     }
 
     @GetMapping("/{id}")

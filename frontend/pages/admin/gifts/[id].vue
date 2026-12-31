@@ -91,7 +91,17 @@
               </v-col>
             </v-row>
 
-            <div class="d-flex justify-end ga-3 mt-6 pt-4" style="border-top: 1px solid rgba(0, 0, 0, 0.08)">
+            <div class="d-flex flex-wrap justify-end ga-3 mt-6 pt-4" style="border-top: 1px solid rgba(0, 0, 0, 0.08)">
+              <v-btn
+                color="success"
+                variant="flat"
+                prepend-icon="mdi-monitor-eye"
+                :loading="displaying"
+                class="text-none font-weight-semibold"
+                @click="handleShowOnDisplay"
+              >
+                {{ t('detail.showOnDisplay') }}
+              </v-btn>
               <v-btn
                 color="primary"
                 variant="outlined"
@@ -127,6 +137,10 @@
       :gift="gift"
       @deleted="onDeleted"
     />
+
+    <v-snackbar v-model="snackbar.show" :color="snackbar.color" timeout="3000" location="bottom right">
+      {{ snackbar.text }}
+    </v-snackbar>
   </div>
 </template>
 
@@ -146,15 +160,34 @@ definePageMeta({
 const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
-const { getGiftById } = useWeddingGift()
+const { getGiftById, showGiftOnDisplay } = useWeddingGift()
 
 useWeddingWebSocket()
 
 const gift = ref<WeddingGift | null>(null)
 const loading = ref(true)
+const displaying = ref(false)
 const errorMsg = ref('')
 const editOpen = ref(false)
 const deleteOpen = ref(false)
+const snackbar = reactive({ show: false, text: '', color: 'success' })
+
+async function handleShowOnDisplay() {
+  if (!gift.value) return
+  displaying.value = true
+  try {
+    await showGiftOnDisplay(gift.value.id)
+    snackbar.text = t('admin.displayedToast', { name: gift.value.name })
+    snackbar.color = 'success'
+    snackbar.show = true
+  } catch (err: any) {
+    snackbar.text = err?.message || t('admin.displayFailedToast')
+    snackbar.color = 'error'
+    snackbar.show = true
+  } finally {
+    displaying.value = false
+  }
+}
 
 async function loadDetail() {
   loading.value = true
@@ -184,11 +217,11 @@ onMounted(() => {
 <style scoped>
 .admin-layout {
   min-height: 100vh;
-  background-color: #FAF6F0;
+  background-color: #F7F8F0;
 }
 
 .detail-banner {
-  background: linear-gradient(135deg, #4A1120 0%, #6B1D2F 100%);
+  background: linear-gradient(135deg, #253E17 0%, #3B5E28 100%);
   border-bottom: 2px solid #C89D3C;
 }
 </style>

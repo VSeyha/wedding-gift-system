@@ -63,6 +63,9 @@
           <WeddingGiftTable
             :items="giftStore.recentGifts"
             :loading="loadingRecent"
+            :displaying-id="displayingGiftId"
+            :active-display-gift-id="activeDisplayGiftId"
+            @display="handleShowOnDisplay"
             @edit="openEdit"
             @delete="openDelete"
           />
@@ -101,14 +104,19 @@ definePageMeta({
 
 const { t } = useI18n()
 const giftStore = useWeddingGiftStore()
-const { fetchDashboard, fetchRecentGifts, fetchLatestGift, fetchDisplayMode, updateDisplayMode, exportExcel } = useWeddingGift()
+const { fetchDashboard, fetchRecentGifts, fetchLatestGift, fetchDisplayMode, updateDisplayMode, showGiftOnDisplay, exportExcel } = useWeddingGift()
 
 const loadingRecent = ref(false)
 const exporting = ref(false)
 const togglingDisplayMode = ref(false)
+const displayingGiftId = ref<number | null>(null)
 const editDialogOpen = ref(false)
 const deleteDialogOpen = ref(false)
 const selectedGift = ref<WeddingGift | null>(null)
+
+const activeDisplayGiftId = computed(() =>
+  giftStore.displayMode === 'LATEST_GUEST' ? (giftStore.latestGift?.id ?? null) : null
+)
 
 const snackbar = reactive({
   show: false,
@@ -142,6 +150,18 @@ async function handleToggleDisplayMode(nextMode: DisplayMode) {
     notify(err?.message || 'Failed to update display mode', 'error', 'mdi-alert-circle-outline')
   } finally {
     togglingDisplayMode.value = false
+  }
+}
+
+async function handleShowOnDisplay(gift: WeddingGift) {
+  displayingGiftId.value = gift.id
+  try {
+    await showGiftOnDisplay(gift.id)
+    notify(t('admin.displayedToast', { name: gift.name }), 'success', 'mdi-monitor-eye')
+  } catch (err: any) {
+    notify(err?.message || t('admin.displayFailedToast'), 'error', 'mdi-alert-circle-outline')
+  } finally {
+    displayingGiftId.value = null
   }
 }
 
@@ -192,6 +212,6 @@ onMounted(() => {
 <style scoped>
 .admin-layout {
   min-height: 100vh;
-  background-color: #FAF6F0;
+  background-color: #F7F8F0;
 }
 </style>

@@ -112,7 +112,12 @@ export interface DashboardStats {
 }
 
 export interface WeddingGiftWebSocketEvent {
-  event: 'WEDDING_GIFT_CREATED' | 'WEDDING_GIFT_UPDATED' | 'WEDDING_GIFT_DELETED' | 'DISPLAY_MODE_CHANGED'
+  event:
+    | 'WEDDING_GIFT_CREATED'
+    | 'WEDDING_GIFT_UPDATED'
+    | 'WEDDING_GIFT_DELETED'
+    | 'DISPLAY_MODE_CHANGED'
+    | 'WEDDING_GIFT_DISPLAY_SELECTED'
   data: LatestWeddingGift | null
   displayMode?: DisplayMode
 }
