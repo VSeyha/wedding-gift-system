@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B5E28"/>
+      <stop offset="55%" stop-color="#253E17"/>
+      <stop offset="100%" stop-color="#172A0E"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0B8"/>
+      <stop offset="45%" stop-color="#E6C36A"/>
+      <stop offset="100%" stop-color="#B98A28"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8CF87"/>
+      <stop offset="100%" stop-color="#9E741E"/>
+    </linearGradient>
+    <radialGradient id="centerGlow" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#6B9444" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#172A0E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded Royal Olive Green Emblem -->
+  <rect x="16" y="16" width="480" height="480" rx="112" ry="112" fill="url(#bgGrad)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" ry="112" fill="url(#centerGlow)"/>
+
+  <!-- Outer Gold Border -->
+  <rect x="36" y="36" width="440" height="440" rx="94" ry="94" fill="none" stroke="url(#goldGrad)" stroke-width="10"/>
+  <!-- Inner Delicate Gold Frame -->
+  <rect x="58" y="58" width="396" height="396" rx="76" ry="76" fill="none" stroke="#E8CF87" stroke-opacity="0.45" stroke-width="3.5"/>
+
+  <!-- Subtle Botanical Olive Wreath Arcs (Left & Right) -->
+  <g fill="url(#leafGrad)" opacity="0.88">
+    <!-- Left wreath leaves -->
+    <path d="M126 322 C96 294 96 244 122 206 C132 238 134 282 126 322 Z"/>
+    <path d="M138 352 C100 344 82 308 92 268 C114 294 128 322 138 352 Z" opacity="0.78"/>
+    <path d="M170 384 C132 390 104 366 106 328 C132 344 154 362 170 384 Z" opacity="0.72"/>
+    <path d="M132 222 C110 190 118 148 152 124 C154 156 146 190 132 222 Z" opacity="0.82"/>
+    <!-- Right wreath leaves (mirrored) -->
+    <path d="M386 322 C416 294 416 244 390 206 C380 238 378 282 386 322 Z"/>
+    <path d="M374 352 C412 344 430 308 420 268 C398 294 384 322 374 352 Z" opacity="0.78"/>
+    <path d="M342 384 C380 390 408 366 406 328 C380 344 358 362 342 384 Z" opacity="0.72"/>
+    <path d="M380 222 C402 190 394 148 360 124 C358 156 366 190 380 222 Z" opacity="0.82"/>
+  </g>
+
+  <!-- Center Wedding Heart in Royal Gold -->
+  <path
+    d="M256 376 C250 376 244 373 239 369 C184 324 144 282 144 226 C144 182 178 148 220 148 C236 148 249 155 256 166 C263 155 276 148 292 148 C334 148 368 182 368 226 C368 282 328 324 273 369 C268 373 262 376 256 376 Z"
+    fill="url(#goldGrad)"
+  />
+
+  <!-- Inner Olive Heart Cutout + Monogram Accent -->
+  <path
+    d="M256 340 C208 302 176 266 176 226 C176 200 195 180 220 180 C235 180 248 189 256 202 C264 189 277 180 292 180 C317 180 336 200 336 226 C336 266 304 302 256 340 Z"
+    fill="#243D17"
+  />
+
+  <!-- Intertwined S & N / Wedding Diamond Sparkle at Center -->
+  <polygon points="256,216 286,250 256,284 226,250" fill="url(#goldGrad)"/>
+  <circle cx="256" cy="250" r="10" fill="#243D17"/>
+
+  <!-- Top & Bottom Tiny Gold Crown Dots -->
+  <circle cx="256" cy="96" r="10" fill="url(#goldGrad)"/>
+  <circle cx="222" cy="102" r="5.5" fill="#E8CF87" opacity="0.85"/>
+  <circle cx="290" cy="102" r="5.5" fill="#E8CF87" opacity="0.85"/>
+  <circle cx="256" cy="414" r="8" fill="url(#goldGrad)" opacity="0.9"/>
+</svg>
