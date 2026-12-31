@@ -94,21 +94,22 @@ export interface DashboardStats {
   totalGifts: number
   groomGuests: number
   brideGuests: number
-  totalUsd: number
-  totalKhr: number
+  totalUsd: number | null
+  totalKhr: number | null
   todayGifts: number
-  groomTotalUsd: number
-  groomTotalKhr: number
-  brideTotalUsd: number
-  brideTotalKhr: number
-  todayUsd: number
-  todayKhr: number
+  groomTotalUsd: number | null
+  groomTotalKhr: number | null
+  brideTotalUsd: number | null
+  brideTotalKhr: number | null
+  todayUsd: number | null
+  todayKhr: number | null
   cashGifts: number
   qrGifts: number
-  cashTotalUsd: number
-  cashTotalKhr: number
-  qrTotalUsd: number
-  qrTotalKhr: number
+  cashTotalUsd: number | null
+  cashTotalKhr: number | null
+  qrTotalUsd: number | null
+  qrTotalKhr: number | null
+  canViewFinancialTotals?: boolean
 }
 
 export interface WeddingGiftWebSocketEvent {

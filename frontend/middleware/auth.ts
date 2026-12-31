@@ -11,7 +11,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
     })
   }
 
-  if (!authStore.operator) {
+  if (!authStore.operator || !authStore.sessionVerified) {
     const valid = await authStore.verifySession()
     if (!valid) {
       return navigateTo({

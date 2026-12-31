@@ -90,7 +90,17 @@
         </template>
         <v-list density="compact" min-width="210" rounded="lg">
           <v-list-item>
-            <v-list-item-title class="font-weight-bold">{{ operatorName }}</v-list-item-title>
+            <v-list-item-title class="font-weight-bold d-flex align-center ga-2">
+              <span>{{ operatorName }}</span>
+              <v-chip
+                size="x-small"
+                variant="tonal"
+                :color="authStore.isAdmin ? 'secondary' : 'primary'"
+                class="font-weight-bold"
+              >
+                {{ authStore.isAdmin ? t('nav.roleAdmin') : t('nav.roleOperator') }}
+              </v-chip>
+            </v-list-item-title>
             <v-list-item-subtitle>@{{ authStore.operator?.username || 'operator' }}</v-list-item-subtitle>
           </v-list-item>
           <v-divider class="my-1" />

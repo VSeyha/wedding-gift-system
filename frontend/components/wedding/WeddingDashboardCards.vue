@@ -1,6 +1,6 @@
 <template>
   <v-row dense>
-    <v-col cols="6" sm="4" lg="2">
+    <v-col :cols="6" :sm="showTotals ? 4 : 6" :lg="showTotals ? 2 : 3">
       <v-card class="wedding-card pa-4 h-100">
         <div class="d-flex align-center justify-space-between mb-2">
           <span class="text-caption font-weight-semibold text-medium-emphasis">{{ t('dashboard.totalGifts') }}</span>
@@ -15,7 +15,7 @@
       </v-card>
     </v-col>
 
-    <v-col cols="6" sm="4" lg="2">
+    <v-col :cols="6" :sm="showTotals ? 4 : 6" :lg="showTotals ? 2 : 3">
       <v-card class="wedding-card pa-4 h-100">
         <div class="d-flex align-center justify-space-between mb-2">
           <span class="text-caption font-weight-semibold text-medium-emphasis">{{ t('dashboard.groomGuests') }}</span>
@@ -28,7 +28,7 @@
       </v-card>
     </v-col>
 
-    <v-col cols="6" sm="4" lg="2">
+    <v-col :cols="6" :sm="showTotals ? 4 : 6" :lg="showTotals ? 2 : 3">
       <v-card class="wedding-card pa-4 h-100">
         <div class="d-flex align-center justify-space-between mb-2">
           <span class="text-caption font-weight-semibold text-medium-emphasis">{{ t('dashboard.brideGuests') }}</span>
@@ -41,7 +41,7 @@
       </v-card>
     </v-col>
 
-    <v-col cols="6" sm="4" lg="2">
+    <v-col v-if="showTotals" cols="6" sm="4" lg="2">
       <v-card class="wedding-card pa-4 h-100 usd-card">
         <div class="d-flex align-center justify-space-between mb-2">
           <span class="text-caption font-weight-semibold text-medium-emphasis">{{ t('dashboard.totalUsd') }}</span>
@@ -57,7 +57,7 @@
       </v-card>
     </v-col>
 
-    <v-col cols="6" sm="4" lg="2">
+    <v-col v-if="showTotals" cols="6" sm="4" lg="2">
       <v-card class="wedding-card pa-4 h-100 khr-card">
         <div class="d-flex align-center justify-space-between mb-2">
           <span class="text-caption font-weight-semibold text-medium-emphasis">{{ t('dashboard.totalKhr') }}</span>
@@ -73,7 +73,7 @@
       </v-card>
     </v-col>
 
-    <v-col cols="6" sm="4" lg="2">
+    <v-col :cols="6" :sm="showTotals ? 4 : 6" :lg="showTotals ? 2 : 3">
       <v-card class="wedding-card pa-4 h-100">
         <div class="d-flex align-center justify-space-between mb-2">
           <span class="text-caption font-weight-semibold text-medium-emphasis">{{ t('dashboard.todayGifts') }}</span>
@@ -91,11 +91,25 @@
 <script setup lang="ts">
 import { formatGiftAmount, type DashboardStats } from '~/types/wedding'
 
-defineProps<{
-  stats: DashboardStats
-}>()
+const props = withDefaults(
+  defineProps<{
+    stats: DashboardStats
+    showFinancialTotals?: boolean
+  }>(),
+  {
+    showFinancialTotals: false,
+  }
+)
 
 const { t } = useI18n()
+
+const showTotals = computed(
+  () =>
+    props.showFinancialTotals &&
+    props.stats.canViewFinancialTotals !== false &&
+    props.stats.totalUsd !== null &&
+    props.stats.totalKhr !== null
+)
 </script>
 
 <style scoped>

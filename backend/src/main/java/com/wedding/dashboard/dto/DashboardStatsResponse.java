@@ -20,6 +20,7 @@ public record DashboardStatsResponse(
         BigDecimal cashTotalUsd,
         BigDecimal cashTotalKhr,
         BigDecimal qrTotalUsd,
-        BigDecimal qrTotalKhr
+        BigDecimal qrTotalKhr,
+        boolean canViewFinancialTotals
 ) {
 }

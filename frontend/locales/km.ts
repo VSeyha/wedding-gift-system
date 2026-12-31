@@ -13,6 +13,8 @@ const km = {
     displayScreen: 'អេក្រង់បង្ហាញ',
     openDisplayScreen: 'បើកអេក្រង់បង្ហាញ',
     signOut: 'ចាកចេញ',
+    roleAdmin: 'អ្នកគ្រប់គ្រង',
+    roleOperator: 'ប្រតិបត្តិករ',
   },
   ws: {
     connected: 'ភ្ជាប់ផ្ទាល់',

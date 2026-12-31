@@ -8,8 +8,10 @@ export const useAuthStore = defineStore('auth', () => {
   const token = ref<string | null>(null)
   const operator = ref<OperatorProfile | null>(null)
   const initialized = ref(false)
+  const sessionVerified = ref(false)
 
   const isAuthenticated = computed(() => Boolean(token.value))
+  const isAdmin = computed(() => operator.value?.role?.toUpperCase() === 'ADMIN')
 
   function hydrate() {
     if (initialized.value || typeof window === 'undefined') return
@@ -36,6 +38,7 @@ export const useAuthStore = defineStore('auth', () => {
     token.value = res.token
     operator.value = res.operator
     initialized.value = true
+    sessionVerified.value = true
 
     if (typeof window !== 'undefined') {
       localStorage.setItem(TOKEN_STORAGE_KEY, res.token)
@@ -58,6 +61,7 @@ export const useAuthStore = defineStore('auth', () => {
         },
       })
       operator.value = profile
+      sessionVerified.value = true
       if (typeof window !== 'undefined') {
         localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile))
       }
@@ -71,6 +75,7 @@ export const useAuthStore = defineStore('auth', () => {
   function logout() {
     token.value = null
     operator.value = null
+    sessionVerified.value = false
     if (typeof window !== 'undefined') {
       localStorage.removeItem(TOKEN_STORAGE_KEY)
       localStorage.removeItem(PROFILE_STORAGE_KEY)
@@ -89,7 +94,9 @@ export const useAuthStore = defineStore('auth', () => {
     token,
     operator,
     initialized,
+    sessionVerified,
     isAuthenticated,
+    isAdmin,
     hydrate,
     login,
     verifySession,

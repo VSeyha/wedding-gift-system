@@ -35,4 +35,8 @@ app:
   default-operator:
     username: ${OPERATOR_USERNAME:admin}
     password: ${OPERATOR_PASSWORD:wedding2026}
-    full-name: ${OPERATOR_FULL_NAME:Wedding Operator}
+    full-name: ${OPERATOR_FULL_NAME:Wedding Admin}
+  default-staff-operator:
+    username: ${STAFF_OPERATOR_USERNAME:operator}
+    password: ${STAFF_OPERATOR_PASSWORD:operator2026}
+    full-name: ${STAFF_OPERATOR_FULL_NAME:Reception Operator}

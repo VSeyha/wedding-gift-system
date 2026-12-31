@@ -14,6 +14,7 @@
           </div>
           <div class="d-flex flex-wrap align-center ga-2">
             <v-btn
+              v-if="authStore.isAdmin"
               color="success"
               prepend-icon="mdi-microsoft-excel"
               :loading="exporting"
@@ -210,6 +211,7 @@
 
 <script setup lang="ts">
 import type { WeddingCurrency, WeddingGift, WeddingGuestType, WeddingPaymentMethod } from '~/types/wedding'
+import { useAuthStore } from '~/stores/auth'
 import { useWeddingGiftStore } from '~/stores/weddingGift'
 import { useWeddingGift } from '~/composables/useWeddingGift'
 import { useWeddingWebSocket } from '~/composables/useWeddingWebSocket'
@@ -219,6 +221,7 @@ definePageMeta({
 })
 
 const { t } = useI18n()
+const authStore = useAuthStore()
 const giftStore = useWeddingGiftStore()
 const { listGifts, showGiftOnDisplay, exportExcel } = useWeddingGift()
 

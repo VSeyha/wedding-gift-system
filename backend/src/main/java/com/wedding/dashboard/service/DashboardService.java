@@ -30,7 +30,7 @@ public class DashboardService {
     }
 
     @Transactional(readOnly = true)
-    public DashboardStatsResponse getDashboardStats() {
+    public DashboardStatsResponse getDashboardStats(boolean includeFinancialTotals) {
         LocalDate today = LocalDate.now(appZoneId);
         OffsetDateTime startOfToday = today.atStartOfDay(appZoneId).toOffsetDateTime();
         OffsetDateTime startOfTomorrow = today.plusDays(1).atStartOfDay(appZoneId).toOffsetDateTime();
@@ -38,11 +38,36 @@ public class DashboardService {
         long totalGifts = repository.countByDeletedAtIsNull();
         long groomGuests = repository.countByGuestTypeAndDeletedAtIsNull(WeddingGuestType.GROOM);
         long brideGuests = repository.countByGuestTypeAndDeletedAtIsNull(WeddingGuestType.BRIDE);
+        long todayGifts = repository.countActiveBetween(startOfToday, startOfTomorrow);
+        long cashGifts = repository.countByPaymentMethodAndDeletedAtIsNull(WeddingPaymentMethod.CASH);
+        long qrGifts = repository.countByPaymentMethodAndDeletedAtIsNull(WeddingPaymentMethod.QR);
+
+        if (!includeFinancialTotals) {
+            return new DashboardStatsResponse(
+                    totalGifts,
+                    groomGuests,
+                    brideGuests,
+                    null,
+                    null,
+                    todayGifts,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    cashGifts,
+                    qrGifts,
+                    null,
+                    null,
+                    null,
+                    null,
+                    false
+            );
+        }
 
         BigDecimal totalUsd = scaleUsd(repository.sumAmountByCurrency(WeddingCurrency.USD));
         BigDecimal totalKhr = scaleKhr(repository.sumAmountByCurrency(WeddingCurrency.KHR));
-
-        long todayGifts = repository.countActiveBetween(startOfToday, startOfTomorrow);
 
         BigDecimal groomTotalUsd = scaleUsd(repository.sumAmountByGuestTypeAndCurrency(WeddingGuestType.GROOM, WeddingCurrency.USD));
         BigDecimal groomTotalKhr = scaleKhr(repository.sumAmountByGuestTypeAndCurrency(WeddingGuestType.GROOM, WeddingCurrency.KHR));
@@ -52,8 +77,6 @@ public class DashboardService {
         BigDecimal todayUsd = scaleUsd(repository.sumActiveBetweenByCurrency(WeddingCurrency.USD, startOfToday, startOfTomorrow));
         BigDecimal todayKhr = scaleKhr(repository.sumActiveBetweenByCurrency(WeddingCurrency.KHR, startOfToday, startOfTomorrow));
 
-        long cashGifts = repository.countByPaymentMethodAndDeletedAtIsNull(WeddingPaymentMethod.CASH);
-        long qrGifts = repository.countByPaymentMethodAndDeletedAtIsNull(WeddingPaymentMethod.QR);
         BigDecimal cashTotalUsd = scaleUsd(repository.sumAmountByPaymentMethodAndCurrency(WeddingPaymentMethod.CASH, WeddingCurrency.USD));
         BigDecimal cashTotalKhr = scaleKhr(repository.sumAmountByPaymentMethodAndCurrency(WeddingPaymentMethod.CASH, WeddingCurrency.KHR));
         BigDecimal qrTotalUsd = scaleUsd(repository.sumAmountByPaymentMethodAndCurrency(WeddingPaymentMethod.QR, WeddingCurrency.USD));
@@ -77,7 +100,8 @@ public class DashboardService {
                 cashTotalUsd,
                 cashTotalKhr,
                 qrTotalUsd,
-                qrTotalKhr
+                qrTotalKhr,
+                true
         );
     }
 

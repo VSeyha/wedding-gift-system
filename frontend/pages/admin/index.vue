@@ -6,7 +6,10 @@
       <v-container fluid class="px-4 px-md-8 pt-6" style="max-width: 1480px">
         <!-- Dashboard Summary Cards -->
         <section class="mb-6">
-          <WeddingDashboardCards :stats="giftStore.dashboardStats" />
+          <WeddingDashboardCards
+            :stats="giftStore.dashboardStats"
+            :show-financial-totals="authStore.isAdmin"
+          />
         </section>
 
         <!-- Split Workspace: Gift Registration Form + Live Latest Guest Preview -->
@@ -36,6 +39,7 @@
             </div>
             <div class="d-flex align-center ga-2">
               <v-btn
+                v-if="authStore.isAdmin"
                 variant="tonal"
                 color="primary"
                 size="small"
@@ -94,6 +98,7 @@
 
 <script setup lang="ts">
 import { formatGiftAmount, type DisplayMode, type WeddingGift } from '~/types/wedding'
+import { useAuthStore } from '~/stores/auth'
 import { useWeddingGiftStore } from '~/stores/weddingGift'
 import { useWeddingGift } from '~/composables/useWeddingGift'
 import { useWeddingWebSocket } from '~/composables/useWeddingWebSocket'
@@ -103,6 +108,7 @@ definePageMeta({
 })
 
 const { t } = useI18n()
+const authStore = useAuthStore()
 const giftStore = useWeddingGiftStore()
 const { fetchDashboard, fetchRecentGifts, fetchLatestGift, fetchDisplayMode, updateDisplayMode, showGiftOnDisplay, exportExcel } = useWeddingGift()
 

@@ -495,6 +495,78 @@ class WeddingGiftIntegrationTest {
                 .andExpect(jsonPath("$.id").value(thirdId));
     }
 
+    @Test
+    @DisplayName("Only ADMIN can view financial totals on dashboard and export Excel; OPERATOR sees counts only and can still edit/delete")
+    void roleBasedPermissionsForAdminAndOperator() throws Exception {
+        long giftId = createGift("Role Check Guest", "USD", 120.00, "Svay Rieng", "BRIDE", "CASH");
+        createGift("Role Check Guest 2", "KHR", 200000, "Prey Veng", "GROOM", "QR");
+
+        // Admin sees financial totals and can export Excel
+        mockMvc.perform(get("/api/wedding-gifts/dashboard")
+                        .header("Authorization", authToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.canViewFinancialTotals").value(true))
+                .andExpect(jsonPath("$.totalGifts").value(2))
+                .andExpect(jsonPath("$.totalUsd").value(120.00))
+                .andExpect(jsonPath("$.totalKhr").value(200000));
+
+        // Login as staff OPERATOR
+        MvcResult operatorLogin = mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "username", "operator",
+                                "password", "operatorpassword"
+                        ))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.operator.role").value("OPERATOR"))
+                .andReturn();
+        String operatorToken = "Bearer " + objectMapper.readTree(operatorLogin.getResponse().getContentAsString()).get("token").asText();
+
+        // Operator gets counts only — all money totals are null
+        mockMvc.perform(get("/api/wedding-gifts/dashboard")
+                        .header("Authorization", operatorToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.canViewFinancialTotals").value(false))
+                .andExpect(jsonPath("$.totalGifts").value(2))
+                .andExpect(jsonPath("$.groomGuests").value(1))
+                .andExpect(jsonPath("$.brideGuests").value(1))
+                .andExpect(jsonPath("$.todayGifts").value(2))
+                .andExpect(jsonPath("$.cashGifts").value(1))
+                .andExpect(jsonPath("$.qrGifts").value(1))
+                .andExpect(jsonPath("$.totalUsd").value((Object) null))
+                .andExpect(jsonPath("$.totalKhr").value((Object) null))
+                .andExpect(jsonPath("$.groomTotalUsd").value((Object) null))
+                .andExpect(jsonPath("$.brideTotalKhr").value((Object) null));
+
+        // Operator is blocked from Excel export (403 Forbidden)
+        mockMvc.perform(get("/api/wedding-gifts/export")
+                        .header("Authorization", operatorToken))
+                .andExpect(status().isForbidden());
+
+        // Operator can still edit, push to second monitor, and soft-delete gifts
+        mockMvc.perform(put("/api/wedding-gifts/" + giftId)
+                        .header("Authorization", operatorToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "name", "Role Check Guest Edited",
+                                "currency", "USD",
+                                "amount", 150.00,
+                                "guestFrom", "Svay Rieng",
+                                "guestType", "BRIDE",
+                                "paymentMethod", "QR"
+                        ))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("Role Check Guest Edited"));
+
+        mockMvc.perform(post("/api/wedding-gifts/" + giftId + "/display")
+                        .header("Authorization", operatorToken))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(delete("/api/wedding-gifts/" + giftId)
+                        .header("Authorization", operatorToken))
+                .andExpect(status().isNoContent());
+    }
+
     private long createGift(String name, String currency, double amount, String guestFrom, String guestType) throws Exception {
         return createGift(name, currency, amount, guestFrom, guestType, "CASH");
     }

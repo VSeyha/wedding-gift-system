@@ -19,4 +19,8 @@ app:
   default-operator:
     username: admin
     password: testpassword
+    full-name: Test Admin
+  default-staff-operator:
+    username: operator
+    password: operatorpassword
     full-name: Test Operator

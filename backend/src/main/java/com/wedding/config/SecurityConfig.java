@@ -67,6 +67,16 @@ public class SecurityConfig {
                                     "timestamp", OffsetDateTime.now().toString()
                             ));
                         })
+                        .accessDeniedHandler((request, response, accessDeniedException) -> {
+                            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                            response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+                            objectMapper.writeValue(response.getWriter(), Map.of(
+                                    "status", 403,
+                                    "error", "Forbidden",
+                                    "message", "Administrator permission is required",
+                                    "timestamp", OffsetDateTime.now().toString()
+                            ));
+                        })
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
@@ -75,6 +85,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/wedding-gifts/latest").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/wedding-gifts/display-mode").permitAll()
                         .requestMatchers("/ws/**", "/ws-sockjs/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/wedding-gifts/export").hasRole("ADMIN")
                         .requestMatchers("/api/**").authenticated()
                         .anyRequest().permitAll()
                 )

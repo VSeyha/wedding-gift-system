@@ -13,6 +13,8 @@ const en = {
     displayScreen: 'Display Screen',
     openDisplayScreen: 'Open Display Screen',
     signOut: 'Sign Out',
+    roleAdmin: 'Admin',
+    roleOperator: 'Operator',
   },
   ws: {
     connected: 'Live Sync',
