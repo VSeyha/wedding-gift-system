@@ -14,12 +14,14 @@ services:
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
+      - key: PORT
+        value: "10000"
       - key: APP_TIMEZONE
         value: Asia/Phnom_Penh
       - key: APP_WEDDING_TITLE
         value: Wedding Gift Management System
       - key: JAVA_OPTS
-        value: -XX:+UseSerialGC -Xms64m -Xmx280m -XX:MaxMetaspaceSize=128m
+        value: -Djava.net.preferIPv4Stack=true -XX:+UseSerialGC -Xms64m -Xmx280m -XX:MaxMetaspaceSize=128m
       - key: DB_MAX_POOL_SIZE
         value: "5"
       - key: DB_MIN_IDLE

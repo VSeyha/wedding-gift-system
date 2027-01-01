@@ -567,6 +567,16 @@ class WeddingGiftIntegrationTest {
                 .andExpect(status().isNoContent());
     }
 
+    @Test
+    @DisplayName("Public health endpoints return 200 UP without authentication")
+    void healthEndpointsArePublic() throws Exception {
+        for (String path : new String[]{"/", "/health", "/api/health"}) {
+            mockMvc.perform(get(path))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.status").value("UP"));
+        }
+    }
+
     private long createGift(String name, String currency, double amount, String guestFrom, String guestType) throws Exception {
         return createGift(name, currency, amount, guestFrom, guestType, "CASH");
     }
